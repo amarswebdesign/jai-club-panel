@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jai Club Panel</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --bg:#050505;
+    --card:#0f0f10;
+    --border:#1c1c1f;
+    --text:#e6e6e6;
+    --sub:#888;
+}
+body{
+    margin:0;
+    font-family:'Inter',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+/* INTRO */
+.intro{
+    position:fixed;
+    inset:0;
+    background:#050505;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    animation:fadeOut 1s forwards;
+    animation-delay:2s;
+    z-index:10;
+}
+.intro img{width:60px;}
+.intro h1{font-size:16px;color:#aaa;margin-top:10px;}
+
+@keyframes fadeOut{
+    to{opacity:0;visibility:hidden;}
+}
+
+/* CARD */
+.card{
+    width:92%;
+    max-width:360px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:22px;
+    text-align:center;
+}
+
+/* COMMON */
+.logo{width:50px;margin-bottom:8px;}
+.title{font-size:16px;font-weight:600;margin-bottom:10px;}
+.qr{width:140px;border-radius:10px;margin:10px auto;}
+input{
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:1px solid var(--border);
+    background:#0b0b0c;
+    color:var(--text);
+    margin-top:10px;
+}
+button{
+    width:100%;
+    margin-top:12px;
+    padding:12px;
+    border-radius:10px;
+    border:none;
+    background:#fff;
+    color:#000;
+    font-weight:600;
+    cursor:pointer;
+}
+.status{margin-top:10px;font-size:12px;color:var(--sub);}
+
+/* SCREENS */
+.screen{display:none;}
+.active{display:block;}
+
+/* SUPPORT ICON */
+.support{
+    position:fixed;
+    right:15px;
+    bottom:20px;
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    background:#0f0f10;
+    border:1px solid #1c1c1f;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+.support img{width:24px;}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div class="intro">
+    <img src="https://i.ibb.co/nqNgYRrx/logo.png">
+    <h1>Welcome Jai Club Admin Panel</h1>
+</div>
+
+<div class="card">
+
+<!-- SCREEN 1 (QR + UTR) -->
+<div id="s1" class="screen active">
+    <img class="logo" src="https://i.ibb.co/nqNgYRrx/logo.png">
+    <div class="title">Pay And Unlock Your Panel</div>
+
+    <img class="qr" src="https://i.ibb.co/B5P6TSSk/qr.png">
+
+    <div class="status">Pay ₹50 and enter UTR</div>
+
+    <input id="utr" placeholder="Enter UTR Number">
+    <button onclick="checkUTR()">Submit</button>
+
+    <div class="status" id="checkStatus"></div>
+</div>
+
+<!-- SCREEN 2 (UID) -->
+<div id="s2" class="screen">
+    <img class="logo" src="https://i.ibb.co/nqNgYRrx/logo.png">
+    <div class="title">Enter Jai Club UID</div>
+
+    <input id="uid" placeholder="Enter UID">
+    <button onclick="go3()">Next</button>
+</div>
+
+<!-- SCREEN 3 (PERIOD) -->
+<div id="s3" class="screen">
+    <img class="logo" src="https://i.ibb.co/nqNgYRrx/logo.png">
+    <div class="title">Enter Period Number</div>
+
+    <input id="period" placeholder="Enter Period">
+    <button onclick="getResult()">Get Result</button>
+
+    <div class="status" id="result"></div>
+</div>
+
+</div>
+
+<!-- SUPPORT -->
+<a href="https://t.me/ownerx999" target="_blank" class="support">
+    <img src="https://i.ibb.co/4RcpwnQp/image.png">
+</a>
+
+<script>
+function show(id){
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+function checkUTR(){
+    let v=document.getElementById("utr").value.trim();
+    let s=document.getElementById("checkStatus");
+
+    if(!/^[0-9]{10,18}$/.test(v)){
+        s.innerText="Invalid UTR";
+        s.style.color="red";
+        return;
+    }
+
+    let time=600; // 10 min
+    let interval=setInterval(()=>{
+        let m=Math.floor(time/60);
+        let sec=time%60;
+        s.innerText="Checking... "+m+":"+sec.toString().padStart(2,'0');
+        time--;
+
+        if(time<0){
+            clearInterval(interval);
+            show("s2");
+        }
+    },1000);
+}
+
+function go3(){
+    let uid=document.getElementById("uid").value.trim();
+    if(uid===""){
+        alert("Enter UID");
+        return;
+    }
+    show("s3");
+}
+
+function getResult(){
+    let p=document.getElementById("period").value.trim();
+    let r=document.getElementById("result");
+
+    if(p===""){
+        alert("Enter Period");
+        return;
+    }
+
+    let arr=["BIG","SMALL"];
+    let res=arr[Math.floor(Math.random()*arr.length)];
+
+    r.innerText="Result: "+res;
+    r.style.color="#4caf50";
+}
+</script>
+
+</body>
+</html>
